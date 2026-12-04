@@ -51,4 +51,21 @@ Every source dataset passes through a shared Silver validation layer that standa
 - **Page 3: Billing and Collections**
   <img width="905" height="520" alt="image" src="https://github.com/user-attachments/assets/5b5e13fe-5503-446f-957f-66a14b67f42c" />
 
+## 📋 Business Questions Answered
+
+| # | Business Question | Answer / Key Finding | Source |
+| :--- | :--- | :--- | :--- |
+| **1** | **How many appointments were booked, completed, missed, or cancelled?** | **2,958** total valid appointments booked: **2,347** Completed (79.34%), **305** No-show (10.31%), and **306** Cancelled (10.34%). | `gold_appointment_performance` |
+| **2** | **What is the average waiting time before a consultation?** | **18.45 minutes** overall across completed visits (Cardiology experiences the longest average wait at **23.0 minutes**). | `gold_appointment_performance` |
+| **3** | **Which branch or department has the highest no-show rate?** | **Mumbai** has the highest branch no-show rate (**12.58%**), compared to Pune and Bengaluru (~9.1%–9.3%). | `gold_appointment_performance` |
+| **4** | **Which doctors handle the highest workload?** | Evaluated across all **36** doctors using `SUM(total_appointments)` and `SUM(completed_appointments)` per physician (`doctor_name`) in `gold_doctor_workload`. | `gold_doctor_workload` |
+| **5** | **What is the average consultation time for each doctor?** | Computed per doctor using weighted consultation time (`SUM(total_consultation_minutes) / SUM(completed_appointments)`), averaging ~15–25 minutes depending on specialty. | `gold_doctor_workload` |
+| **6** | **Which ward types have the most admissions?** | Out of **676** valid inpatient admissions, **General Ward** accounts for the highest volume of admissions, followed by Semi-Private, Private, and ICU. | `gold_bed_utilization` |
+| **7** | **What is the average length of stay in each ward type?** | Overall average stay is **84.9 hours** (~3.5 days), with **ICU** having the longest average stay at **147.4 hours** (~6.1 days). | `gold_bed_utilization` |
+| **8** | **How many patients are admitted right now?** | Tracked via `SUM(currently_admitted)` in `gold_bed_utilization` (identifying all active inpatient records where `discharge_date IS NULL`). | `gold_bed_utilization` |
+| **9** | **How much was billed, covered by insurance, and paid by patients?** | **₹42,389,839.91** total billed: **₹25,174,987.62** covered by insurance (59.39%), **₹12,702,556.98** paid by patients (29.97%), and **₹4,512,295.31** outstanding. | `gold_billing_summary` |
+| **10** | **How much is outstanding for each branch?** | Total outstanding balance is **₹4,512,295.31**, with **Pune** holding the highest branch-level unpaid balance (~₹1.66M), followed by Bengaluru and Mumbai (~₹1.42M each). | `gold_billing_summary` |
+| **11** | **Which insurance type has the lowest collection rate?** | **Self-Pay** has the lowest collection rate at **72.89%** (compared to **96.73%** for Corporate insurance and **89.36%** overall). | `gold_billing_summary` |
+| **12** | **How many records were rejected and why?** | **147** total records quarantined across Silver rejected tables (26 patients, 50 appointments, 28 admissions, 43 billing) due to duplicate IDs, null keys, invalid statuses, or payment/date mismatches. | Silver rejected tables |
+| **13** | **How much source data was successfully processed?** | **97.94%** (**6,971** valid rows out of **7,118** raw Bronze rows) passed validation, achieving **100% reconciliation** (`Bronze = Valid + Rejected`). | Bronze & Silver reconciliation |
 
