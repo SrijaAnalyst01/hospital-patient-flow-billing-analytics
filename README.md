@@ -69,3 +69,19 @@ Every source dataset passes through a shared Silver validation layer that standa
 | **12** | **How many records were rejected and why?** | **147** total records quarantined across Silver rejected tables (26 patients, 50 appointments, 28 admissions, 43 billing) due to duplicate IDs, null keys, invalid statuses, or payment/date mismatches. | Silver rejected tables |
 | **13** | **How much source data was successfully processed?** | **97.94%** (**6,971** valid rows out of **7,118** raw Bronze rows) passed validation, achieving **100% reconciliation** (`Bronze = Valid + Rejected`). | Bronze & Silver reconciliation |
 
+## ⚙️ Assumptions & Design Constraints
+
+| Item | Assumption | Impact if Different |
+| :--- | :--- | :--- |
+| **Patient key** | `patient_id` is unique | Patient counts and billing joins may be incorrect |
+| **Appointment key** | `appointment_id` is unique | Appointment metrics may be overstated |
+| **Admission key** | `admission_id` is unique | Bed use metrics may be overstated |
+| **Bill key** | `bill_id` is unique | Revenue may be overstated |
+| **Date format** | `yyyy-MM-dd` | Parsing rules must change if different |
+| **Timestamp format** | `yyyy-MM-dd HH:mm:ss` | Timestamp parsing must change if different |
+| **Optional links** | `appointment_id` in admissions, and `appointment_id` or `admission_id` in billing, are optional; emergency admissions have no appointment | Admission-to-appointment analysis covers only linked records |
+| **Referential checks** | Silver does not check that a `patient_id` exists in patients; Gold uses a left join | Bills for unknown patients show the insurance type `UNKNOWN` |
+| **Bed capacity** | The dataset has no bed capacity, so bed use is measured by distinct beds and stay hours | An occupancy rate needs a capacity table |
+| **Load pattern** | Files are appended to the landing location | Replacing existing files requires an appropriate ingestion and refresh strategy |
+| **Patient privacy** | The data is synthetic | Real patient data needs masking, access control, and governance |
+| **Reporting** | AI/BI Dashboard is primary | Power BI can be used as an alternative |
