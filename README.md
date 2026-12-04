@@ -8,7 +8,8 @@ A multi-branch hospital group operating in **Pune, Mumbai, and Bengaluru** track
 This automated pipeline ingests raw files, enforces strict data-quality validation with quarantine tables, computes business KPIs, and delivers an interactive 3-page executive dashboard.
 
 ## 🏗️ Solution Architecture
-`4 CSV Files (Unity Catalog Volume)` ➔ `Bronze (Auto Loader Streaming Tables)` ➔ `Silver (Validated, Valid & Rejected Tables)` ➔ `Gold (4 Aggregated Materialized Views)` ➔ `Databricks Workflows` ➔ `AI/BI Dashboard`
+<img width="642" height="556" alt="image" src="https://github.com/user-attachments/assets/042e7ee1-5521-4078-9ac8-c99b4626d88b" />
+
 
 ### Tech Stack
 - **Platform & Governance:** Databricks, Unity Catalog (`healthcare.default`)
