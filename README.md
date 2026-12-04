@@ -36,8 +36,8 @@ Every source dataset passes through a shared Silver validation layer that standa
 ## 📸 Pipeline, Orchestration & Dashboard Previews
 
 ### 1. Lakeflow SDP Dependency Graph
-<img width="559" height="232" alt="image" src="https://github.com/user-attachments/assets/148f09be-86f4-41cc-a7d0-e613200b0634" />
-<img width="535" height="201" alt="image" src="https://github.com/user-attachments/assets/11b0a18d-2b75-4ce9-97f4-45ce550855db" />
+<img width="584" height="417" alt="image" src="https://github.com/user-attachments/assets/bbc8d877-2e3a-48f7-af50-1169fb74c0c8" />
+
 
 
 ### 2. Databricks Workflow Execution
