@@ -43,9 +43,12 @@ Every source dataset passes through a shared Silver validation layer that standa
 
 ### 3. AI/BI Dashboard (3 Pages)
 - **Page 1: Appointment Experience**
-  ![Dashboard Page 1](screenshots/dashboard_page1_appointments.png)
+  <img width="901" height="458" alt="image" src="https://github.com/user-attachments/assets/e1a8bc5a-2fd1-4645-8a60-f6ebd77a6e01" />
+
 - **Page 2: Doctors and Bed Use**
-  ![Dashboard Page 2](screenshots/dashboard_page2_doctors_beds.png)
+  <img width="904" height="483" alt="image" src="https://github.com/user-attachments/assets/9077f19a-88d9-4108-874c-3554d18ce7f2" />
+
 - **Page 3: Billing and Collections**
-  ![Dashboard Page 3](screenshots/dashboard_page3_billing.png)
+  <img width="905" height="520" alt="image" src="https://github.com/user-attachments/assets/5b5e13fe-5503-446f-957f-66a14b67f42c" />
+
 
